@@ -84,7 +84,7 @@ def train(cfg: DictConfig) -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
     if cfg.get("train"):
         log.info("Starting training!")
-        ckpt_path = cfg.get("ckpt_path")v
+        ckpt_path = cfg.get("ckpt_path")
         trainer.fit(model=model, datamodule=datamodule, ckpt_path=cfg.get("ckpt_path"), weights_only=False if ckpt_path else None)
 
     train_metrics = trainer.callback_metrics
