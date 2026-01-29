@@ -62,7 +62,8 @@ def test_train_epoch_double_val_loop(cfg_train: DictConfig) -> None:
     train(cfg_train)
 
 
-@pytest.mark.slow
+#@pytest.mark.slow
+@pytest.mark.skipif(sys.platform.startswith("win"), reason="DDP spawn on Windows CI is unreliable")
 def test_train_ddp_sim(cfg_train: DictConfig) -> None:
     """Simulate DDP (Distributed Data Parallel) on 2 CPU processes.
 
